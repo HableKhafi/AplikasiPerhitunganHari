@@ -2,6 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
+import javax.swing.SpinnerNumberModel;
 
 /**
  *
@@ -14,6 +15,9 @@ public class FormPerhitunganHari extends javax.swing.JFrame {
      */
     public FormPerhitunganHari() {
         initComponents();
+        setLocationRelativeTo(null);
+        SpinnerNumberModel model = new SpinnerNumberModel(2025, 1, 3000, 1);
+        spinTahun.setModel(model);
     }
 
     /**
@@ -29,11 +33,11 @@ public class FormPerhitunganHari extends javax.swing.JFrame {
         lblBulan = new javax.swing.JLabel();
         lblTahun = new javax.swing.JLabel();
         lblHasil = new javax.swing.JLabel();
-        jLabel1 = new javax.swing.JLabel();
+        lblInfo = new javax.swing.JLabel();
         cmbBulan = new javax.swing.JComboBox<>();
         spinTahun = new javax.swing.JSpinner();
         btnHitung = new javax.swing.JButton();
-        jCalendar1 = new com.toedter.calendar.JCalendar();
+        calTanggal = new com.toedter.calendar.JCalendar();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -52,9 +56,9 @@ public class FormPerhitunganHari extends javax.swing.JFrame {
         lblHasil.setForeground(new java.awt.Color(255, 255, 255));
         lblHasil.setText("Jumlah Hari : -");
 
-        jLabel1.setFont(new java.awt.Font("Poppins SemiBold", 0, 12)); // NOI18N
-        jLabel1.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel1.setText("Hari Pertama : - Hari Terakhir : -");
+        lblInfo.setFont(new java.awt.Font("Poppins SemiBold", 0, 12)); // NOI18N
+        lblInfo.setForeground(new java.awt.Color(255, 255, 255));
+        lblInfo.setText("Hari Pertama : - Hari Terakhir : -");
 
         cmbBulan.setFont(new java.awt.Font("Poppins SemiBold", 0, 12)); // NOI18N
         cmbBulan.setForeground(new java.awt.Color(255, 255, 255));
@@ -63,6 +67,11 @@ public class FormPerhitunganHari extends javax.swing.JFrame {
         btnHitung.setFont(new java.awt.Font("Poppins SemiBold", 0, 12)); // NOI18N
         btnHitung.setForeground(new java.awt.Color(255, 255, 255));
         btnHitung.setText("Hitung");
+        btnHitung.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnHitungActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -72,7 +81,7 @@ public class FormPerhitunganHari extends javax.swing.JFrame {
                 .addGap(53, 53, 53)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(lblHasil)
-                    .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 292, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblInfo, javax.swing.GroupLayout.PREFERRED_SIZE, 292, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
                             .addGroup(jPanel1Layout.createSequentialGroup()
@@ -86,7 +95,7 @@ public class FormPerhitunganHari extends javax.swing.JFrame {
                                     .addComponent(btnHitung, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                     .addComponent(spinTahun))))
                         .addGap(30, 30, 30)
-                        .addComponent(jCalendar1, javax.swing.GroupLayout.PREFERRED_SIZE, 189, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addComponent(calTanggal, javax.swing.GroupLayout.PREFERRED_SIZE, 189, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap(31, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
@@ -104,11 +113,11 @@ public class FormPerhitunganHari extends javax.swing.JFrame {
                             .addComponent(spinTahun, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(btnHitung))
-                    .addComponent(jCalendar1, javax.swing.GroupLayout.PREFERRED_SIZE, 136, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(calTanggal, javax.swing.GroupLayout.PREFERRED_SIZE, 136, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addComponent(lblHasil)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jLabel1)
+                .addComponent(lblInfo)
                 .addContainerGap(108, Short.MAX_VALUE))
         );
 
@@ -116,6 +125,24 @@ public class FormPerhitunganHari extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnHitungActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnHitungActionPerformed
+       int bulan = cmbBulan.getSelectedIndex() + 1;
+        int tahun = (int) spinTahun.getValue();
+
+        java.time.YearMonth yearMonth = java.time.YearMonth.of(tahun, bulan);
+        int jumlahHari = yearMonth.lengthOfMonth();
+
+        // Info tambahan (variasi)
+        java.time.LocalDate firstDay = yearMonth.atDay(1);
+        java.time.LocalDate lastDay = yearMonth.atEndOfMonth();
+
+        lblHasil.setText("Jumlah hari: " + jumlahHari);
+        lblInfo.setText(
+            "Hari pertama: " + firstDay.getDayOfWeek() +
+            ", Hari terakhir: " + lastDay.getDayOfWeek()
+        );
+    }//GEN-LAST:event_btnHitungActionPerformed
 
     /**
      * @param args the command line arguments
@@ -154,12 +181,12 @@ public class FormPerhitunganHari extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnHitung;
+    private com.toedter.calendar.JCalendar calTanggal;
     private javax.swing.JComboBox<String> cmbBulan;
-    private com.toedter.calendar.JCalendar jCalendar1;
-    private javax.swing.JLabel jLabel1;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JLabel lblBulan;
     private javax.swing.JLabel lblHasil;
+    private javax.swing.JLabel lblInfo;
     private javax.swing.JLabel lblTahun;
     private javax.swing.JSpinner spinTahun;
     // End of variables declaration//GEN-END:variables
