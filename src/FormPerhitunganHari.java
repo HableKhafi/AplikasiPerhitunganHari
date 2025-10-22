@@ -4,12 +4,18 @@
  */
 import javax.swing.SpinnerNumberModel;
 
+
 /**
  *
  * @author ASUS
  */
 public class FormPerhitunganHari extends javax.swing.JFrame {
 
+    private java.util.Date tanggalAwal = null;
+    private java.util.Date tanggalAkhir = null;
+    private java.util.Date tanggalSebelumnya = null;
+    private int bulanSebelumnya = -1;
+    private int tahunSebelumnya = -1;
     /**
      * Creates new form FormPerhitunganHari
      */
@@ -18,8 +24,61 @@ public class FormPerhitunganHari extends javax.swing.JFrame {
         setLocationRelativeTo(null);
         SpinnerNumberModel model = new SpinnerNumberModel(2025, 1, 3000, 1);
         spinTahun.setModel(model);
+        
+       
+calTanggal.addPropertyChangeListener(evt -> {
+    if ("calendar".equals(evt.getPropertyName())) {
+        java.util.Calendar cal = calTanggal.getCalendar();
+        java.util.Date dateSekarang = cal.getTime();
+        int bulanSekarang = cal.get(java.util.Calendar.MONTH);
+        int tahunSekarang = cal.get(java.util.Calendar.YEAR);
+
+        // Cek perubahan hanya jika benar-benar klik tanggal baru
+        boolean tanggalBerubah = (tanggalSebelumnya == null || !isTanggalSama(tanggalSebelumnya, dateSekarang));
+        boolean bulanBerubah = bulanSekarang != bulanSebelumnya;
+        boolean tahunBerubah = tahunSekarang != tahunSebelumnya;
+
+        // Update penyimpanan bulan/tahun terakhir
+        bulanSebelumnya = bulanSekarang;
+        tahunSebelumnya = tahunSekarang;
+
+        // Hanya jalankan logika kalau hari berubah, bukan cuma bulan/tahun
+        if (tanggalBerubah && !bulanBerubah && !tahunBerubah) {
+            tanggalSebelumnya = dateSekarang;
+
+            if (tanggalAwal == null) {
+                tanggalAwal = dateSekarang;
+                lblTanggalAwal.setText("Tanggal Awal: " + formatTanggal(dateSekarang));
+            } else if (tanggalAkhir == null) {
+                tanggalAkhir = dateSekarang;
+                lblTanggalAkhir.setText("Tanggal Akhir: " + formatTanggal(dateSekarang));
+            } else {
+                // Klik ketiga = reset otomatis
+                tanggalAwal = dateSekarang;
+                tanggalAkhir = null;
+                lblTanggalAwal.setText("Tanggal Awal: " + formatTanggal(dateSekarang));
+                lblTanggalAkhir.setText("Tanggal Akhir: -");
+                lblSelisih.setText("Selisih: -");
+            }
+        }
+    }
+});
+        
+        
     }
 
+    private String formatTanggal(java.util.Date date) {
+    java.text.SimpleDateFormat fmt = new java.text.SimpleDateFormat("EEEE, dd MMMM yyyy", new java.util.Locale("id", "ID"));
+    return fmt.format(date);
+    
+    
+}
+    private boolean isTanggalSama(java.util.Date d1, java.util.Date d2) {
+    java.text.SimpleDateFormat fmt = new java.text.SimpleDateFormat("yyyyMMdd");
+    return fmt.format(d1).equals(fmt.format(d2));
+}
+    
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -38,6 +97,10 @@ public class FormPerhitunganHari extends javax.swing.JFrame {
         spinTahun = new javax.swing.JSpinner();
         btnHitung = new javax.swing.JButton();
         calTanggal = new com.toedter.calendar.JCalendar();
+        lblTanggalAwal = new javax.swing.JLabel();
+        lblTanggalAkhir = new javax.swing.JLabel();
+        lblSelisih = new javax.swing.JLabel();
+        btnHitungSelisih = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -92,13 +155,36 @@ public class FormPerhitunganHari extends javax.swing.JFrame {
             }
         });
 
+        lblTanggalAwal.setFont(new java.awt.Font("Poppins SemiBold", 0, 12)); // NOI18N
+        lblTanggalAwal.setForeground(new java.awt.Color(255, 255, 255));
+        lblTanggalAwal.setText("Tanggal Awal : -");
+
+        lblTanggalAkhir.setFont(new java.awt.Font("Poppins SemiBold", 0, 12)); // NOI18N
+        lblTanggalAkhir.setForeground(new java.awt.Color(255, 255, 255));
+        lblTanggalAkhir.setText("Tanggal Akhir : -");
+
+        lblSelisih.setFont(new java.awt.Font("Poppins SemiBold", 0, 12)); // NOI18N
+        lblSelisih.setForeground(new java.awt.Color(255, 255, 255));
+        lblSelisih.setText("Selisih Hari : -");
+
+        btnHitungSelisih.setBackground(new java.awt.Color(49, 49, 49));
+        btnHitungSelisih.setFont(new java.awt.Font("Poppins SemiBold", 0, 12)); // NOI18N
+        btnHitungSelisih.setForeground(new java.awt.Color(255, 255, 255));
+        btnHitungSelisih.setText("Hitung Selisih");
+        btnHitungSelisih.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnHitungSelisihActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGap(53, 53, 53)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(lblSelisih, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(lblHasil)
                     .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
                         .addGroup(jPanel1Layout.createSequentialGroup()
@@ -111,7 +197,12 @@ public class FormPerhitunganHari extends javax.swing.JFrame {
                             .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                 .addComponent(btnHitung, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                 .addComponent(spinTahun))))
-                    .addComponent(lblInfo, javax.swing.GroupLayout.PREFERRED_SIZE, 324, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(lblInfo, javax.swing.GroupLayout.DEFAULT_SIZE, 324, Short.MAX_VALUE)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(46, 46, 46)
+                        .addComponent(btnHitungSelisih))
+                    .addComponent(lblTanggalAkhir, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(lblTanggalAwal, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 30, Short.MAX_VALUE)
                 .addComponent(calTanggal, javax.swing.GroupLayout.PREFERRED_SIZE, 420, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(27, 27, 27))
@@ -119,26 +210,33 @@ public class FormPerhitunganHari extends javax.swing.JFrame {
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(31, 31, 31)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(lblBulan)
-                            .addComponent(cmbBulan, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(23, 23, 23)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(lblTahun)
-                            .addComponent(spinTahun, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(40, 40, 40)
-                        .addComponent(btnHitung)
-                        .addGap(18, 18, 18)
-                        .addComponent(lblHasil)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(lblInfo))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(calTanggal, javax.swing.GroupLayout.PREFERRED_SIZE, 292, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(74, Short.MAX_VALUE))
+                .addContainerGap()
+                .addComponent(calTanggal, javax.swing.GroupLayout.PREFERRED_SIZE, 292, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(31, 31, 31)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblBulan)
+                    .addComponent(cmbBulan, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(23, 23, 23)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblTahun)
+                    .addComponent(spinTahun, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addComponent(btnHitung)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(lblHasil)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(lblInfo)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 34, Short.MAX_VALUE)
+                .addComponent(btnHitungSelisih)
+                .addGap(11, 11, 11)
+                .addComponent(lblTanggalAwal)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(lblTanggalAkhir)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(lblSelisih)
+                .addGap(19, 19, 19))
         );
 
         getContentPane().add(jPanel1, java.awt.BorderLayout.CENTER);
@@ -187,11 +285,23 @@ public class FormPerhitunganHari extends javax.swing.JFrame {
     }//GEN-LAST:event_calTanggalPropertyChange
 
     private void cmbBulanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbBulanActionPerformed
-       int bulan = cmbBulan.getSelectedIndex();
-       java.util.Calendar cal = (java.util.Calendar) calTanggal.getCalendar().clone();
-       cal.set(java.util.Calendar.MONTH, bulan);
-       calTanggal.setCalendar(cal);
+        int bulan = cmbBulan.getSelectedIndex();
+        java.util.Calendar cal = (java.util.Calendar) calTanggal.getCalendar().clone();
+        cal.set(java.util.Calendar.MONTH, bulan);
+        calTanggal.setCalendar(cal);
     }//GEN-LAST:event_cmbBulanActionPerformed
+
+    private void btnHitungSelisihActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnHitungSelisihActionPerformed
+       if (tanggalAwal == null || tanggalAkhir == null) {
+        javax.swing.JOptionPane.showMessageDialog(this, "Pilih dua tanggal terlebih dahulu!");
+        return;
+    }
+
+    long diffMillis = Math.abs(tanggalAkhir.getTime() - tanggalAwal.getTime());
+    long diffDays = diffMillis / (1000 * 60 * 60 * 24);
+
+    lblSelisih.setText("Selisih antara dua tanggal: " + diffDays + " hari");
+    }//GEN-LAST:event_btnHitungSelisihActionPerformed
 
     /**
      * @param args the command line arguments
@@ -230,13 +340,17 @@ public class FormPerhitunganHari extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnHitung;
+    private javax.swing.JButton btnHitungSelisih;
     private com.toedter.calendar.JCalendar calTanggal;
     private javax.swing.JComboBox<String> cmbBulan;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JLabel lblBulan;
     private javax.swing.JLabel lblHasil;
     private javax.swing.JLabel lblInfo;
+    private javax.swing.JLabel lblSelisih;
     private javax.swing.JLabel lblTahun;
+    private javax.swing.JLabel lblTanggalAkhir;
+    private javax.swing.JLabel lblTanggalAwal;
     private javax.swing.JSpinner spinTahun;
     // End of variables declaration//GEN-END:variables
 }
