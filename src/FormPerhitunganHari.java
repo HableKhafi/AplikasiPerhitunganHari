@@ -64,6 +64,12 @@ public class FormPerhitunganHari extends javax.swing.JFrame {
         cmbBulan.setForeground(new java.awt.Color(255, 255, 255));
         cmbBulan.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember" }));
 
+        spinTahun.addChangeListener(new javax.swing.event.ChangeListener() {
+            public void stateChanged(javax.swing.event.ChangeEvent evt) {
+                spinTahunStateChanged(evt);
+            }
+        });
+
         btnHitung.setFont(new java.awt.Font("Poppins SemiBold", 0, 12)); // NOI18N
         btnHitung.setForeground(new java.awt.Color(255, 255, 255));
         btnHitung.setText("Hitung");
@@ -143,6 +149,13 @@ public class FormPerhitunganHari extends javax.swing.JFrame {
             ", Hari terakhir: " + lastDay.getDayOfWeek()
         );
     }//GEN-LAST:event_btnHitungActionPerformed
+
+    private void spinTahunStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_spinTahunStateChanged
+       int tahun = (int) spinTahun.getValue();
+        java.util.Calendar cal = calTanggal.getCalendar();
+        cal.set(java.util.Calendar.YEAR, tahun);
+        calTanggal.setCalendar(cal);
+    }//GEN-LAST:event_spinTahunStateChanged
 
     /**
      * @param args the command line arguments

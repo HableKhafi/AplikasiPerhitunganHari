@@ -191,6 +191,9 @@
           </AuxValues>
         </Component>
         <Component class="javax.swing.JSpinner" name="spinTahun">
+          <Events>
+            <EventHandler event="stateChanged" listener="javax.swing.event.ChangeListener" parameters="javax.swing.event.ChangeEvent" handler="spinTahunStateChanged"/>
+          </Events>
         </Component>
         <Component class="javax.swing.JButton" name="btnHitung">
           <Properties>
