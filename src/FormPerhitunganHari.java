@@ -64,6 +64,11 @@ public class FormPerhitunganHari extends javax.swing.JFrame {
         cmbBulan.setFont(new java.awt.Font("Poppins SemiBold", 0, 12)); // NOI18N
         cmbBulan.setForeground(new java.awt.Color(255, 255, 255));
         cmbBulan.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember" }));
+        cmbBulan.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cmbBulanActionPerformed(evt);
+            }
+        });
 
         spinTahun.addChangeListener(new javax.swing.event.ChangeListener() {
             public void stateChanged(javax.swing.event.ChangeEvent evt) {
@@ -164,14 +169,14 @@ public class FormPerhitunganHari extends javax.swing.JFrame {
 
     private void spinTahunStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_spinTahunStateChanged
        int tahun = (int) spinTahun.getValue();
-        java.util.Calendar cal = calTanggal.getCalendar();
+        java.util.Calendar cal = (java.util.Calendar) calTanggal.getCalendar().clone();
         cal.set(java.util.Calendar.YEAR, tahun);
         calTanggal.setCalendar(cal);
     }//GEN-LAST:event_spinTahunStateChanged
 
     private void calTanggalPropertyChange(java.beans.PropertyChangeEvent evt) {//GEN-FIRST:event_calTanggalPropertyChange
       if ("calendar".equals(evt.getPropertyName())) {
-        java.util.Calendar cal = calTanggal.getCalendar();
+        java.util.Calendar cal = (java.util.Calendar) calTanggal.getCalendar().clone();
         int bulan = cal.get(java.util.Calendar.MONTH);
         int tahun = cal.get(java.util.Calendar.YEAR);
 
@@ -180,6 +185,13 @@ public class FormPerhitunganHari extends javax.swing.JFrame {
     }
 
     }//GEN-LAST:event_calTanggalPropertyChange
+
+    private void cmbBulanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbBulanActionPerformed
+       int bulan = cmbBulan.getSelectedIndex();
+       java.util.Calendar cal = (java.util.Calendar) calTanggal.getCalendar().clone();
+       cal.set(java.util.Calendar.MONTH, bulan);
+       calTanggal.setCalendar(cal);
+    }//GEN-LAST:event_cmbBulanActionPerformed
 
     /**
      * @param args the command line arguments
