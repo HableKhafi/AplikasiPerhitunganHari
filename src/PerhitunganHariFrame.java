@@ -9,7 +9,7 @@ import javax.swing.SpinnerNumberModel;
  *
  * @author ASUS
  */
-public class FormPerhitunganHari extends javax.swing.JFrame {
+public class PerhitunganHariFrame extends javax.swing.JFrame {
 
     private java.util.Date tanggalAwal = null;
     private java.util.Date tanggalAkhir = null;
@@ -19,11 +19,12 @@ public class FormPerhitunganHari extends javax.swing.JFrame {
     /**
      * Creates new form FormPerhitunganHari
      */
-    public FormPerhitunganHari() {
+    public PerhitunganHariFrame() {
         initComponents();
         setLocationRelativeTo(null);
         SpinnerNumberModel model = new SpinnerNumberModel(2025, 1, 3000, 1);
         spinTahun.setModel(model);
+        
         
        
 calTanggal.addPropertyChangeListener(evt -> {
@@ -48,23 +49,22 @@ calTanggal.addPropertyChangeListener(evt -> {
 
             if (tanggalAwal == null) {
                 tanggalAwal = dateSekarang;
-                lblTanggalAwal.setText("Tanggal Awal: " + formatTanggal(dateSekarang));
+                lblTanggalAwal.setText("Tanggal awal: " + formatTanggal(dateSekarang));
             } else if (tanggalAkhir == null) {
                 tanggalAkhir = dateSekarang;
-                lblTanggalAkhir.setText("Tanggal Akhir: " + formatTanggal(dateSekarang));
+                lblTanggalAkhir.setText("Tanggal akhir: " + formatTanggal(dateSekarang));
             } else {
                 // Klik ketiga = reset otomatis
                 tanggalAwal = dateSekarang;
                 tanggalAkhir = null;
-                lblTanggalAwal.setText("Tanggal Awal: " + formatTanggal(dateSekarang));
-                lblTanggalAkhir.setText("Tanggal Akhir: -");
-                lblSelisih.setText("Selisih: -");
+                lblTanggalAwal.setText("Tanggal awal: " + formatTanggal(dateSekarang));
+                lblTanggalAkhir.setText("Tanggal akhir: -");
+                lblSelisih.setText("Selisih antara dua tanggal : -");
             }
         }
     }
 });
-        
-        
+
     }
 
     private String formatTanggal(java.util.Date date) {
@@ -101,6 +101,8 @@ calTanggal.addPropertyChangeListener(evt -> {
         lblTanggalAkhir = new javax.swing.JLabel();
         lblSelisih = new javax.swing.JLabel();
         btnHitungSelisih = new javax.swing.JButton();
+        btnKeluar = new javax.swing.JButton();
+        btnReset = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -117,11 +119,11 @@ calTanggal.addPropertyChangeListener(evt -> {
 
         lblHasil.setFont(new java.awt.Font("Poppins SemiBold", 0, 12)); // NOI18N
         lblHasil.setForeground(new java.awt.Color(255, 255, 255));
-        lblHasil.setText("Jumlah Hari : -");
+        lblHasil.setText("Jumlah hari : -");
 
         lblInfo.setFont(new java.awt.Font("Poppins SemiBold", 0, 12)); // NOI18N
         lblInfo.setForeground(new java.awt.Color(255, 255, 255));
-        lblInfo.setText("Hari Pertama : - Hari Terakhir : -");
+        lblInfo.setText("Hari pertama : - Hari terakhir : -");
 
         cmbBulan.setBackground(new java.awt.Color(49, 49, 49));
         cmbBulan.setFont(new java.awt.Font("Poppins SemiBold", 0, 12)); // NOI18N
@@ -157,15 +159,15 @@ calTanggal.addPropertyChangeListener(evt -> {
 
         lblTanggalAwal.setFont(new java.awt.Font("Poppins SemiBold", 0, 12)); // NOI18N
         lblTanggalAwal.setForeground(new java.awt.Color(255, 255, 255));
-        lblTanggalAwal.setText("Tanggal Awal : -");
+        lblTanggalAwal.setText("Tanggal awal : -");
 
         lblTanggalAkhir.setFont(new java.awt.Font("Poppins SemiBold", 0, 12)); // NOI18N
         lblTanggalAkhir.setForeground(new java.awt.Color(255, 255, 255));
-        lblTanggalAkhir.setText("Tanggal Akhir : -");
+        lblTanggalAkhir.setText("Tanggal akhir : -");
 
         lblSelisih.setFont(new java.awt.Font("Poppins SemiBold", 0, 12)); // NOI18N
         lblSelisih.setForeground(new java.awt.Color(255, 255, 255));
-        lblSelisih.setText("Selisih Hari : -");
+        lblSelisih.setText("Selisih antara dua tanggal : -");
 
         btnHitungSelisih.setBackground(new java.awt.Color(49, 49, 49));
         btnHitungSelisih.setFont(new java.awt.Font("Poppins SemiBold", 0, 12)); // NOI18N
@@ -174,6 +176,26 @@ calTanggal.addPropertyChangeListener(evt -> {
         btnHitungSelisih.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnHitungSelisihActionPerformed(evt);
+            }
+        });
+
+        btnKeluar.setBackground(new java.awt.Color(49, 49, 49));
+        btnKeluar.setFont(new java.awt.Font("Poppins SemiBold", 0, 12)); // NOI18N
+        btnKeluar.setForeground(new java.awt.Color(255, 255, 255));
+        btnKeluar.setText("Keluar");
+        btnKeluar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnKeluarActionPerformed(evt);
+            }
+        });
+
+        btnReset.setBackground(new java.awt.Color(49, 49, 49));
+        btnReset.setFont(new java.awt.Font("Poppins SemiBold", 0, 12)); // NOI18N
+        btnReset.setForeground(new java.awt.Color(255, 255, 255));
+        btnReset.setText("Reset");
+        btnReset.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnResetActionPerformed(evt);
             }
         });
 
@@ -204,7 +226,12 @@ calTanggal.addPropertyChangeListener(evt -> {
                     .addComponent(lblTanggalAkhir, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(lblTanggalAwal, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 30, Short.MAX_VALUE)
-                .addComponent(calTanggal, javax.swing.GroupLayout.PREFERRED_SIZE, 420, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(calTanggal, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 420, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                        .addComponent(btnReset)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(btnKeluar)))
                 .addGap(27, 27, 27))
         );
         jPanel1Layout.setVerticalGroup(
@@ -212,7 +239,11 @@ calTanggal.addPropertyChangeListener(evt -> {
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(calTanggal, javax.swing.GroupLayout.PREFERRED_SIZE, 292, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(18, 18, 18)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnKeluar)
+                    .addComponent(btnReset))
+                .addContainerGap(30, Short.MAX_VALUE))
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGap(31, 31, 31)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
@@ -228,7 +259,7 @@ calTanggal.addPropertyChangeListener(evt -> {
                 .addComponent(lblHasil)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(lblInfo)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 34, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(btnHitungSelisih)
                 .addGap(11, 11, 11)
                 .addComponent(lblTanggalAwal)
@@ -303,6 +334,30 @@ calTanggal.addPropertyChangeListener(evt -> {
     lblSelisih.setText("Selisih antara dua tanggal: " + diffDays + " hari");
     }//GEN-LAST:event_btnHitungSelisihActionPerformed
 
+    private void btnKeluarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnKeluarActionPerformed
+    System.exit(0);
+    }//GEN-LAST:event_btnKeluarActionPerformed
+
+    private void btnResetActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnResetActionPerformed
+         // Reset semua variabel tanggal
+    tanggalAwal = null;
+    tanggalAkhir = null;
+    tanggalSebelumnya = null;
+    bulanSebelumnya = -1;
+    tahunSebelumnya = -1;
+
+    // Reset tampilan label
+    lblTanggalAwal.setText("Tanggal awal: -");
+    lblTanggalAkhir.setText("Tanggal akhir: -");
+    lblSelisih.setText("Selisih antara dua tanggal : -");
+    lblHasil.setText("Jumlah hari : -");
+    lblInfo.setText("Hari pertama : - Hari terakhir : -");
+
+    // Reset kalender ke tanggal hari ini
+    java.util.Calendar cal = java.util.Calendar.getInstance();
+    calTanggal.setDate(cal.getTime());
+    }//GEN-LAST:event_btnResetActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -320,20 +375,21 @@ calTanggal.addPropertyChangeListener(evt -> {
                 }
             }
         } catch (ClassNotFoundException ex) {
-            java.util.logging.Logger.getLogger(FormPerhitunganHari.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+            java.util.logging.Logger.getLogger(PerhitunganHariFrame.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         } catch (InstantiationException ex) {
-            java.util.logging.Logger.getLogger(FormPerhitunganHari.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+            java.util.logging.Logger.getLogger(PerhitunganHariFrame.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         } catch (IllegalAccessException ex) {
-            java.util.logging.Logger.getLogger(FormPerhitunganHari.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+            java.util.logging.Logger.getLogger(PerhitunganHariFrame.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         } catch (javax.swing.UnsupportedLookAndFeelException ex) {
-            java.util.logging.Logger.getLogger(FormPerhitunganHari.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+            java.util.logging.Logger.getLogger(PerhitunganHariFrame.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         }
+        //</editor-fold>
         //</editor-fold>
 
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(new Runnable() {
             public void run() {
-                new FormPerhitunganHari().setVisible(true);
+                new PerhitunganHariFrame().setVisible(true);
             }
         });
     }
@@ -341,6 +397,8 @@ calTanggal.addPropertyChangeListener(evt -> {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnHitung;
     private javax.swing.JButton btnHitungSelisih;
+    private javax.swing.JButton btnKeluar;
+    private javax.swing.JButton btnReset;
     private com.toedter.calendar.JCalendar calTanggal;
     private javax.swing.JComboBox<String> cmbBulan;
     private javax.swing.JPanel jPanel1;
